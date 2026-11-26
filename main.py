@@ -16,6 +16,8 @@ ENTRY = (
 
 
 def main():
+    if len(ENTRY) > 200 or not ENTRY.strip():
+        raise SystemExit("entry must be one sentence of 1-200 characters")
     os.umask(0o022)
     path = "/output/entry.txt"
     with open(path, "w", encoding="utf-8", newline="") as f:
